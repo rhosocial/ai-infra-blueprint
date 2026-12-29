@@ -1,0 +1,145 @@
+site_name: AI Infra Blueprint
+site_description: AI 基础设施的参考蓝本：从机房电力到可运营的训练与推理底座
+site_url: https://dev.rho.social/ai-infra-blueprint/
+repo_url: https://github.com/rhosocial/ai-infra-blueprint
+repo_name: rhosocial/ai-infra-blueprint
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 rhosocial · <a href="/ai-infra-blueprint/privacy/">隐私说明</a> · 文档 CC BY 4.0 · 代码示例 Apache-2.0
+
+theme:
+  name: material
+  language: zh
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+nav:
+  - "首页": index.md
+  - "前言": 00-前言.md
+  - "第一篇 · 定位与约束":
+      - "01 AI Infra 是什么、不是什么": part1-定位与约束/01-AI-Infra是什么.md
+      - "02 负载画像：训练、后训练、推理与数据": part1-定位与约束/02-负载画像.md
+      - "03 单位经济学：一张卡的全生命周期成本": part1-定位与约束/03-单位经济学.md
+      - "04 约束：机房、电力、供应链与合规": part1-定位与约束/04-约束与边界.md
+      - "05 总体架构：一个控制面，多个算力池": part1-定位与约束/05-总体架构.md
+  - "第二篇 · 硬件与物理设施":
+      - "06 算力硬件与互联拓扑：GPU 与昇腾 NPU": part2-硬件与物理设施/06-算力硬件与拓扑.md
+      - "07 机房、供电与散热": part2-硬件与物理设施/07-机房供电与散热.md
+      - "08 集群网络：参数面、存储面与管理面": part2-硬件与物理设施/08-集群网络.md
+      - "09 存储体系：对象、并行文件与本地缓存": part2-硬件与物理设施/09-存储体系.md
+  - "第三篇 · 软件栈与生态适配":
+      - "10 软件栈全景：从驱动到框架": part3-软件栈与生态适配/10-软件栈全景.md
+      - "11 PyTorch 与训练框架：并行、编译与选型": part3-软件栈与生态适配/11-PyTorch与训练框架.md
+      - "12 昇腾适配：从 CUDA 迁移到 CANN": part3-软件栈与生态适配/12-昇腾适配.md
+      - "13 异构算力纳管：资源、镜像与调度边界": part3-软件栈与生态适配/13-异构算力纳管.md
+      - "14 开源治理、版本矩阵与制品分发": part3-软件栈与生态适配/14-开源治理与制品分发.md
+  - "第四篇 · 集群与调度":
+      - "15 集群交付与节点验收": part4-集群与调度/15-集群交付与验收.md
+      - "16 资源模型、配额与优先级": part4-集群与调度/16-资源模型与配额.md
+      - "17 调度：Gang、队列、拓扑与抢占": part4-集群与调度/17-调度.md
+      - "18 多集群、混合云与算力联邦": part4-集群与调度/18-多集群与混合云.md
+  - "第五篇 · 训练基础设施":
+      - "19 分布式训练通信与并行支撑": part5-训练基础设施/19-分布式训练通信.md
+      - "20 弹性训练、抢占与 checkpoint": part5-训练基础设施/20-弹性与Checkpoint.md
+      - "21 故障闭环与慢节点": part5-训练基础设施/21-故障闭环与慢节点.md
+      - "22 后训练与强化学习基础设施": part5-训练基础设施/22-后训练与强化学习.md
+      - "23 训练可观测与潮汐混部": part5-训练基础设施/23-训练可观测与混部.md
+  - "第六篇 · 推理底座":
+      - "24 推理部署规格与容量模型": part6-推理底座/24-推理部署规格.md
+      - "25 推理引擎与硬件适配": part6-推理底座/25-推理引擎与适配.md
+      - "26 路由、KV 缓存与 PD 分离": part6-推理底座/26-路由与KV缓存.md
+      - "27 弹性、冷启动与发布治理": part6-推理底座/27-弹性与发布治理.md
+  - "第七篇 · 数据与平台工程":
+      - "28 数据平台：湖、流水线与版本": part7-数据与平台工程/28-数据平台.md
+      - "29 数据加载与训练输入吞吐": part7-数据与平台工程/29-数据加载吞吐.md
+      - "30 开发环境与工作空间": part7-数据与平台工程/30-开发环境与工作空间.md
+      - "31 作业编排与工作流": part7-数据与平台工程/31-作业编排与工作流.md
+      - "32 多租户隔离与平台安全": part7-数据与平台工程/32-多租户隔离与安全.md
+      - "33 可观测体系与指标字典": part7-数据与平台工程/33-可观测体系.md
+  - "第八篇 · 运营与组织":
+      - "34 容量规划与压测": part8-运营与组织/34-容量规划与压测.md
+      - "35 成本归集与 FinOps": part8-运营与组织/35-成本归集与FinOps.md
+      - "36 SLO、可靠性与应急": part8-运营与组织/36-SLO与应急.md
+      - "37 绿色算力与可持续性": part8-运营与组织/37-绿色算力.md
+  - "第九篇 · 实施与场景":
+      - "38 路线图：四阶段与验收标准": part9-实施与场景/38-路线图.md
+      - "39 场景落地：自建、云上、混合与异构": part9-实施与场景/39-场景落地.md
+      - "40 组织、风险与决策记录": part9-实施与场景/40-组织与决策记录.md
+  - "附录":
+      - "A 术语表": 附录/A-术语表.md
+      - "B 模板：节点验收卡 / 容量模型 / 迁移评估 / ADR": 附录/B-模板.md
+      - "C 检查清单：自建 / 云上 / 混合 / 异构": 附录/C-检查清单.md
+      - "D 指标字典": 附录/D-指标字典.md
+      - "E 待核验事实清单": 附录/E-待核验清单.md
+  - "章节速览": outline.md
+  - "隐私说明": privacy.md
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  # Mermaid 由 Material 在运行时从 unpkg 加载；如需完全离线，可按主题文档本地化。
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/baidu-tongji.js
+
+extra:
+  generator: false
+  analytics:
+    provider: google
+    property: G-VPM29QVEST
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/rhosocial/ai-infra-blueprint
+      name: GitHub
